@@ -37,9 +37,14 @@ public class NettyTcpServer extends AbstractDaemonServer {
         //ChannelOption.SO_REUSEADDR
         //kill掉进程后端口会进入短暂的TIME_WAIT状态, 开启此选项果此端口正在使用的话，bind就会把端口“抢”过来
 
-        //ChannelOption.SO_BACKLOG
-        //TCP下分为syns queue（半连接队列）与accept queue（全连接队列），backlog的定义是已连接但未进行accept处理的socket队列大小，如果这个队列满了，将会发送一个ECONNREFUSED错误信息给到客户端
-        //Accept queue 队列长度由 /proc/sys/net/core/somaxconn 和使用listen函数时传入的参数，二者取最小值。默认为128。
+        // ChannelOption.SO_BACKLOG
+        // TCP 存在 syns queue（半连接队列）与 accept queue（全连接队列）
+        // 半连接：服务端收到 SYN、回复 SYN+ACK，尚未收到客户端第三次握手 ACK（状态 SYN_RCVD）
+        // 全连接：服务端收到客户端第三次 ACK，三次握手完成，连接进入 ESTABLISHED，等待应用调用 accept 取出
+        // accept queue 队列上限：取 listen 传入 backlog 与内核参数 /proc/sys/net/core/somaxconn 的较小值，somaxconn 默认一般为 128
+        // 当 accept queue 满时，Linux 默认策略是丢弃新完成握手的连接；可通过 tcp_abort_on_overflow 配置为发送 RST，此时客户端才可能收到连接拒绝
+        // 注意：backlog 在现代 Linux 控制的是全连接队列上限，半连接队列由 tcp_max_syn_backlog 等内核参数控制
+
 
         //ChannelOption.SO_KEEPALIVE
         //鸡肋，该选项依赖系统内核，不容易修改，不推荐使用，使用IdleHandler代替即可
