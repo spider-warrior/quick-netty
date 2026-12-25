@@ -8,7 +8,6 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -20,8 +19,8 @@ public abstract class AbstractLauncher implements Launcher, DaemonListener {
 
     protected volatile boolean stop = false;
     protected List<DaemonService> daemonServiceList;
-    protected List<DaemonService> startedDaemonService = Collections.synchronizedList(new ArrayList<>());
-    protected List<DaemonService> downedDaemonService = Collections.synchronizedList(new ArrayList<>());
+    protected List<DaemonService> startedDaemonService = new ArrayList<>();
+    protected List<DaemonService> downedDaemonService = new ArrayList<>();
     protected List<LauncherListener> launcherListenerList;
     private final ExecutorService executorService = Executors.newCachedThreadPool();
 
@@ -82,9 +81,10 @@ public abstract class AbstractLauncher implements Launcher, DaemonListener {
 
     @Override
     public void startup(DaemonService server, Channel channel) {
-        boolean newServer = startedDaemonService.add(server);
-        if(!newServer) {
+        if(startedDaemonService.contains(server)) {
             logger.warn("duplicated server started: {}", server);
+        } else {
+            startedDaemonService.add(server);
         }
         logger.info("server alive count: {}", startedDaemonService.size());
     }
@@ -96,12 +96,12 @@ public abstract class AbstractLauncher implements Launcher, DaemonListener {
             logger.info("closed server not found in started server list: {}", server);
         }
         if(!stop) {
-            boolean newServer = downedDaemonService.add(server);
-            if(!newServer) {
+            if(downedDaemonService.contains(server)) {
                 logger.warn("duplicated server downed: {}", server);
+            } else {
+                downedDaemonService.add(server);
             }
         }
-
     }
 
     @Override

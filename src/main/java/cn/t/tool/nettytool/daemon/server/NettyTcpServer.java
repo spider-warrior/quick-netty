@@ -86,7 +86,11 @@ public class NettyTcpServer extends AbstractDaemonServer {
                     logger.info("TCP Server: [{}] has bound successfully, port: {}", name, actualPort);
                     if (!CollectionUtil.isEmpty(daemonListenerList)) {
                         for (DaemonListener listener: daemonListenerList) {
-                            listener.startup(this, bindAsyncFuture.channel());
+                            try {
+                                listener.startup(this, bindAsyncFuture.channel());
+                            } catch (Throwable t) {
+                                logger.error(t.getMessage(), t);
+                            }
                         }
                     }
                     bindAsyncFuture.channel().closeFuture().addListener((ChannelFutureListener)closeAsyncFuture -> {
