@@ -91,11 +91,11 @@ public abstract class AbstractLauncher implements Launcher, DaemonListener {
 
     @Override
     public void close(DaemonService server, Channel channel) {
+        boolean contains = startedDaemonService.remove(server);
+        if(!contains) {
+            logger.info("closed server not found in started server list: {}", server);
+        }
         if(!stop) {
-            boolean contains = startedDaemonService.remove(server);
-            if(!contains) {
-                logger.info("closed server not found in started server list: {}", server);
-            }
             boolean newServer = downedDaemonService.add(server);
             if(!newServer) {
                 logger.warn("duplicated server downed: {}", server);

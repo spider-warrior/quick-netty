@@ -15,7 +15,7 @@ import java.util.concurrent.locks.LockSupport;
 public class DefaultLauncher extends AbstractLauncher {
 
     private static final Logger logger = LoggerFactory.getLogger(DefaultLauncher.class);
-    private int timeout = 10000;
+    private int timeoutMills = 10000;
     private boolean autoRestart = true;
 
     public void doStart() {
@@ -31,7 +31,7 @@ public class DefaultLauncher extends AbstractLauncher {
             }
             boolean notTimeout;
             //等待直到超时
-            while ((notTimeout = System.currentTimeMillis() - before < timeout) && startedDaemonService.size() != daemonServiceList.size()) {
+            while ((notTimeout = System.currentTimeMillis() - before < timeoutMills) && startedDaemonService.size() != daemonServiceList.size()) {
                 LockSupport.parkNanos(500000000);
             }
             if (!notTimeout) {
@@ -62,9 +62,7 @@ public class DefaultLauncher extends AbstractLauncher {
                     }
                 }
             }, period, TimeUnit.SECONDS);
-            TaskConstants.timer.start();
         }
-
     }
 
     public void doClose() {
@@ -82,8 +80,8 @@ public class DefaultLauncher extends AbstractLauncher {
         TaskConstants.timer.stop();
     }
 
-    void setTimeout(int timeout) {
-        this.timeout = timeout;
+    void setTimeout(int timeoutMills) {
+        this.timeoutMills = timeoutMills;
     }
 
     void setAutoRestart(boolean autoRestart) {

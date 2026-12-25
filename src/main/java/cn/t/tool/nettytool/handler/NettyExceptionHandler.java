@@ -1,9 +1,9 @@
 package cn.t.tool.nettytool.handler;
 
 import cn.t.util.common.ExceptionUtil;
-import io.netty.buffer.Unpooled;
 import io.netty.channel.*;
 import io.netty.handler.timeout.IdleStateEvent;
+import io.netty.util.ReferenceCountUtil;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -46,7 +46,11 @@ public class NettyExceptionHandler extends ChannelDuplexHandler {
 
     @Override
     public void channelRead(ChannelHandlerContext ctx, Object msg) {
-        logger.warn("通道: {}, 未处理的消息: {}", ctx.channel(), msg);
+        try {
+            logger.warn("通道: {}, 未处理的消息: {}", ctx.channel(), msg);
+        } finally {
+            ReferenceCountUtil.release(msg);
+        }
     }
 
     @Override

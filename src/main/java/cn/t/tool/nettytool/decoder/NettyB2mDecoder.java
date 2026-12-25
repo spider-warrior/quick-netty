@@ -18,13 +18,14 @@ public class NettyB2mDecoder extends ByteToMessageDecoder {
 
     @Override
     protected void decode(ChannelHandlerContext ctx, ByteBuf in, List<Object> out) throws Exception {
-        while (in.isReadable()) {
-            int readerIndex = in.readerIndex();
-            Object msg = byteBufAnalyser.analyse(in, ctx);
-            if(msg == null) {
-                logger.debug("[{}: message is incomplete, reader index reset", ctx.channel());
-                in.readerIndex(readerIndex);
-                break;
+        int readerIndex = in.readerIndex();
+        Object msg = byteBufAnalyser.analyse(in, ctx);
+        if(msg == null) {
+            logger.debug("[{}: message is incomplete, reader index reset", ctx.channel());
+            in.readerIndex(readerIndex);
+        } else {
+            if(readerIndex == in.readerIndex()) {
+                logger.warn("[{}: message decode incorrect, reader index reset", ctx.channel());
             } else {
                 if(NullMessage.getNullMessage() == msg) {
                     logger.debug("[{}]: read a null message，reader index will not reset", ctx.channel());
