@@ -1,13 +1,13 @@
 package cn.t.tool.nettytool.launcher;
 
-import cn.t.tool.nettytool.launcher.listener.LauncherListener;
 import cn.t.tool.nettytool.daemon.DaemonService;
+import cn.t.tool.nettytool.launcher.listener.LauncherListener;
 
 import java.util.List;
 
 public class DefaultLauncherBuilder {
 
-    private int timeout;
+    private int timeoutMills;
 
     private boolean autoRestart;
 
@@ -15,8 +15,8 @@ public class DefaultLauncherBuilder {
 
     private List<LauncherListener> launcherListenerList;
 
-    public void setTimeout(int timeout) {
-        this.timeout = timeout;
+    public void setTimeoutMills(int timeoutMills) {
+        this.timeoutMills = timeoutMills;
     }
 
     public void setAutoRestart(boolean autoRestart) {
@@ -33,7 +33,7 @@ public class DefaultLauncherBuilder {
 
     public Launcher build() {
         DefaultLauncher defaultLauncher = new DefaultLauncher();
-        defaultLauncher.setTimeout(timeout);
+        defaultLauncher.setTimeoutMills(timeoutMills);
         defaultLauncher.setAutoRestart(autoRestart);
         defaultLauncher.setDaemonServiceList(daemonServiceList);
         defaultLauncher.setLauncherListenerList(launcherListenerList);

@@ -80,7 +80,7 @@ public class DefaultLauncher extends AbstractLauncher {
         TaskConstants.timer.stop();
     }
 
-    void setTimeout(int timeoutMills) {
+    void setTimeoutMills(int timeoutMills) {
         this.timeoutMills = timeoutMills;
     }
 

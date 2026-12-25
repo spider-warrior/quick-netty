@@ -105,13 +105,12 @@ public class NettyTcpClient extends AbstractDaemonClient {
         this.syncClose = syncClose;
     }
 
-    public boolean sendMsg(Object msg) {
+    public ChannelFuture sendMsg(Object msg) {
         if (isOpen()) {
-            channel.writeAndFlush(msg);
-            return true;
+            return channel.writeAndFlush(msg);
         } else {
             logger.warn("[{}], channel is not available, msg ignored, detail: {}", name, msg);
-            return false;
+            return null;
         }
     }
 

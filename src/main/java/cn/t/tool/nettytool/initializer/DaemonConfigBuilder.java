@@ -10,7 +10,6 @@ import io.netty.handler.codec.MessageToMessageDecoder;
 import io.netty.handler.codec.MessageToMessageEncoder;
 import io.netty.handler.logging.LogLevel;
 import io.netty.handler.timeout.IdleStateHandler;
-import io.netty.util.internal.logging.InternalLoggerFactory;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -24,13 +23,6 @@ public class DaemonConfigBuilder<C extends Channel> {
     public DaemonConfigBuilder<C> configLogLevel(LogLevel logLevel) {
         if(logLevel != null) {
             daemonConfig.setLoggingHandlerLogLevel(logLevel);
-        }
-        return this;
-    }
-
-    public DaemonConfigBuilder<C> configLogFactory(InternalLoggerFactory loggerFactory) {
-        if(loggerFactory != null) {
-            daemonConfig.setInternalLoggerFactory(loggerFactory);
         }
         return this;
     }

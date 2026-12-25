@@ -1,7 +1,6 @@
 package cn.t.tool.nettytool.daemon;
 
 import cn.t.tool.nettytool.analyser.ByteBufAnalyser;
-import cn.t.tool.nettytool.decoder.NettyB2mDecoder;
 import io.netty.channel.Channel;
 import io.netty.channel.ChannelHandler;
 import io.netty.handler.codec.MessageToByteEncoder;
@@ -9,15 +8,12 @@ import io.netty.handler.codec.MessageToMessageDecoder;
 import io.netty.handler.codec.MessageToMessageEncoder;
 import io.netty.handler.logging.LogLevel;
 import io.netty.handler.timeout.IdleStateHandler;
-import io.netty.util.internal.logging.InternalLoggerFactory;
-import io.netty.util.internal.logging.Slf4JLoggerFactory;
 
 import java.util.List;
 import java.util.function.Function;
 
 public class DaemonConfig<C extends Channel> {
     private LogLevel loggingHandlerLogLevel;
-    private InternalLoggerFactory internalLoggerFactory = Slf4JLoggerFactory.INSTANCE;
     private Function<C, IdleStateHandler> idleStateHandlerFactory;
     private Function<C, ByteBufAnalyser> nettyByteBufAnalyserFactory;
     private Function<C, List<MessageToMessageDecoder<?>>> nettyM2mDecoderFactory;
@@ -31,14 +27,6 @@ public class DaemonConfig<C extends Channel> {
 
     public void setLoggingHandlerLogLevel(LogLevel loggingHandlerLogLevel) {
         this.loggingHandlerLogLevel = loggingHandlerLogLevel;
-    }
-
-    public InternalLoggerFactory getInternalLoggerFactory() {
-        return internalLoggerFactory;
-    }
-
-    public void setInternalLoggerFactory(InternalLoggerFactory internalLoggerFactory) {
-        this.internalLoggerFactory = internalLoggerFactory;
     }
 
     public Function<C, IdleStateHandler> getIdleStateHandlerFactory() {
